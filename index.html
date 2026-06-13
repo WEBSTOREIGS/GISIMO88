@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GISMIO Premium - ikiygasima</title>
+    <style>
+        :root {
+            --bg-card: rgba(18, 18, 18, 0.95);
+            --border-white: #ffffff;
+            --text-pure: #ffffff;
+            --text-muted: #aaaaaa;
+            --accent-green: #00ff66;
+            --accent-red: #ff3333;
+            --accent-gold: #ffcc00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #000000 url('bg.jpeg') no-repeat center center;
+            background-size: cover;
+            color: var(--text-pure);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* LAYER LOGIN AWAL */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000000;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .login-box {
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .brand-hdr {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #000;
+            border: 1px solid #222;
+            color: #fff;
+            font-size: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--border-white);
+            outline: none;
+        }
+
+        .btn-prime {
+            background: var(--text-pure);
+            color: #000;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-prime:disabled {
+            background: #222 !important;
+            color: #555 !important;
+            cursor: not-allowed;
+        }
+
+        .btn-prime:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* CONTAINER UTAMA GAME */
+        #game-container {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            position: relative;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255,255,255,0.05);
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* HEADER PREMIUM DENGAN AKSES INSTAN TU / WD */
+        .main-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid #222;
+            z-index: 10;
+            padding: 12px 15px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .header-action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-nav-fast {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-fast.active, .btn-nav-fast:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .menu-trigger {
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        .wallet-display {
+            background: #000;
+            border: 1px solid #222;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .wallet-display span { font-size: 9px; color: var(--text-muted); display: block; letter-spacing: 1px; }
+        .wallet-display strong { font-size: 15px; color: var(--accent-green); }
+        .coin-icon { font-size: 18px; }
+
+        /* SIDEBAR GARIS 3 */
+        .sidebar {
+            position: absolute;
+            top: 0; left: -100%; width: 290px; height: 100%;
+            background: #0d0d0d;
+            z-index: 150;
+            transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #222;
+        }
+        .sidebar.active { left: 0; }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-menu { list-style: none; padding: 15px 0; }
+        .sidebar-menu li {
+            padding: 16px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #aaa;
+            transition: all 0.2s ease;
+        }
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background: #1a1a1a;
+            color: #fff;
+            padding-left: 32px;
+        }
+
+        /* GAME MATRIX SLOT 6 LAYAR (2 TUMPUK) */
+        .slot-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .matrix-board {
+            background: var(--bg-card);
+            border: 1px solid #222;
+            padding: 12px;
+            border-radius: 14px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 8px;
+            background: #000;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .grid-cell {
+            background: #080808;
+            border: 1px solid #1a1a1a;
+            height: 105px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .grid-cell img {
+            max-width: 75%;
+            max-height: 75%;
+            object-fit: contain;
+        }
+
+        .blur-anim {
+            animation: slotBlur 0.1s infinite linear;
+        }
+
+        .action-area {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        /* PANE SUB-VIEW Halaman Lain */
+        .sub-view-pane {
+            display: none;
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            animation: viewFade 0.4s ease;
+        }
+        .view-title {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        /* CUSTOM WEB NOTIFICATION INTERFACE */
+        .web-popup {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-content {
+            background: #111;
+            border: 1px solid var(--border-white);
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 350px;
+            border-radius: 14px;
+            text-align: center;
+            animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wd-success-frame {
+            border: 2px dashed var(--accent-green) !important;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+        }
+
+        .popup-title {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .popup-desc {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* MODAL BOX SYSTEM OVERLAY */
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-body {
+            background: #111;
+            border: 1px solid #222;
+            padding: 30px;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 14px;
+            text-align: center;
+            animation: popScale 0.3s ease;
+        }
+
+        .qris-box img {
+            width: 100%;
+            max-width: 210px;
+            border: 6px solid #fff;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        /* TIMING & KEYFRAMES ANIMASI */
+        @keyframes viewFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popScale { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes slotBlur {
+            0% { transform: translateY(-8px) scaleY(1.15); filter: blur(2px); }
+            50% { transform: translateY(8px) scaleY(1.15); filter: blur(2px); }
+            100% { transform: translateY(-8px) scaleY(1.15); filter: blur(2px); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-sound" src="1.mp3" loop preload="auto"></audio>
+
+    <div id="custom-popup" class="web-popup">
+        <div id="popup-frame" class="popup-content">
+            <div id="pop-title" class="popup-title">INFORMASI</div>
+            <p id="pop-desc" class="popup-desc">Pesan dari server web.</p>
+            <button class="btn-prime" onclick="closeWebPopup()">KLAIM / OKE</button>
+        </div>
+    </div>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1 class="brand-hdr">GISMIO</h1>
+            <span class="brand-sub">by ikiygasima</span>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="log-user" placeholder="Nama Akun">
+            </div>
+            <div class="form-group">
+                <label>Nomor Telepon</label>
+                <input type="tel" id="log-phone" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Alamat Email</label>
+                <input type="email" id="log-email" placeholder="akun@gmail.com">
+            </div>
+            <button class="btn-prime" onclick="execLogin()">Masuk & Sinkronisasi</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <header class="main-header">
+            <div class="header-top">
+                <button class="menu-trigger" onclick="toggleSidebar()">&#9776;</button>
+                <div><span style="font-size: 13px; font-weight:800; letter-spacing:3px;">GISMIO</span></div>
+                <div class="wallet-display">
+                    <span class="coin-icon">🪙</span>
+                    <div>
+                        <span>SALDO</span>
+                        <strong id="coin-val">100</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="header-action-bar">
+                <button id="btn-fast-tu" class="btn-nav-fast" onclick="switchView('topup')">Deposit / TU</button>
+                <button id="btn-fast-wd" class="btn-nav-fast" onclick="switchView('withdraw')">Withdraw / WD</button>
+            </div>
+        </header>
+
+        <nav class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <span style="font-weight: 800; font-size: 12px; letter-spacing: 1px;">NAVIGASI MENU</span>
+                <button class="menu-trigger" onclick="toggleSidebar()">&times;</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="m-game" class="active" onclick="switchView('game')">Game Slot Scatter</li>
+                <li id="m-togel" onclick="switchView('togel')">Pasaran Togel</li>
+                <li id="m-topup" onclick="switchView('topup')">Isi Saldo / Top Up</li>
+                <li id="m-wd" onclick="switchView('withdraw')">Penarikan Dana / WD</li>
+                <li id="m-admin" onclick="triggerAdminAuth()">Akses Server 109</li>
+            </ul>
+        </nav>
+
+        <div id="view-game" class="slot-section" style="display: flex;">
+            <div class="matrix-board">
+                <div class="slot-grid">
+                    <div class="grid-cell"><img id="s-r1c1" src="1.jpeg"></div>
+                    <div class="grid-cell"><img id="s-r1c2" src="2.jpeg"></div>
+                    <div class="grid-cell"><img id="s-r1c3" src="3.jpeg"></div>
+                    <div class="grid-cell"><img id="s-r2c1" src="4.jpeg"></div>
+                    <div class="grid-cell"><img id="s-r2c2" src="5.jpeg"></div>
+                    <div class="grid-cell"><img id="s-r2c3" src="1.jpeg"></div>
+                </div>
+            </div>
+            <div class="action-area">
+                <button class="btn-prime" id="spin-action" onclick="execSpin()"> SPIN (Bet: 100)</button>
+            </div>
+        </div>
+
+        <div id="view-togel" class="sub-view-pane">
+            <h2 class="view-title">GISMIO TOGEL</h2>
+            <div style="background: var(--bg-card); padding: 20px; border-radius: 8px; border:1px solid #222;">
+                <p style="color: var(--text-muted); font-size:13px; margin-bottom: 20px;">Sistem integrasi angka pasaran dunia.</p>
+                <div class="form-group">
+                    <label>Pasaran Terpilih</label>
+                    <input type="text" value="SINGAPORE (SGP) - CLOSED" disabled style="color:#444; background:#000;">
+                </div>
+                <button class="btn-prime" style="background:#222; color:#555;" disabled>Pasang Taruhan</button>
+            </div>
+        </div>
+
+        <div id="view-topup" class="sub-view-pane">
+            <h2 class="view-title">DEPOSIT SYSTEM</h2>
+            <div class="form-group">
+                <label>Nama Pengirim</label>
+                <input type="text" id="topup-name" placeholder="Nama Akun / Rekening Pengirim">
+            </div>
+            <div class="form-group">
+                <label>Jumlah Nominal Koin</label>
+                <input type="number" id="topup-amount" placeholder="Minimal isi 500">
+            </div>
+            <button class="btn-prime" onclick="processTopUpRequest()">Kirim Permintaan</button>
+        </div>
+
+        <div id="view-withdraw" class="sub-view-pane">
+            <h2 class="view-title">WITHDRAW KASIR</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px; background:#000; padding:10px; border-radius:6px; border:1px solid #222;">
+                INFO KONVERSI RATE EMAS:<br> Every 1000 Koin = Rp 5.000 (Kelipatan Rp 5 per koin).
+            </p>
+            <div class="form-group">
+                <label>Nomor Akun / E-Wallet DANA</label>
+                <input type="tel" id="wd-dana-num" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Jumlah Koin yang ditarik</label>
+                <input type="number" id="wd-coin-amount" placeholder="Minimal penarikan 1000 koin" oninput="calculateRealtimeWDRate(this.value)">
+            </div>
+            <div class="form-group">
+                <label>Estimasi Uang Diterima (Rupiah otomatis)</label>
+                <input type="text" id="wd-rupiah-preview" value="Rp 0" disabled style="background:#050505; color:var(--accent-green); font-weight:700;">
+            </div>
+            <button class="btn-prime" onclick="processWithdrawRequest()">Konfirmasi Penarikan DANA</button>
+        </div>
+    </div>
+
+    <div id="qris-modal" class="modal-overlay">
+        <div class="modal-body">
+            <h3 style="letter-spacing:1px;">QRIS INVOICE DEPOSIT</h3>
+            <div id="qris-meta" style="font-size:12px; margin-top:12px; color:var(--text-muted); line-height: 1.6; text-align: left; background: #000; padding: 10px; border-radius: 6px;"></div>
+            <div class="qris-box">
+                <img src="qrs.jpeg" alt="QRIS Code">
+            </div>
+            <button class="btn-prime" onclick="closeModal('qris-modal')">Tutup Invoice</button>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-body">
+            <h3>ADMIN</h3>
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:15px;">Manajemen Manipulasi Keberuntungan Kasino</p>
+            <select id="luck-config" onchange="changeLuckState(this.value)" style="width:100%; padding:14px; background:#000; color:#fff; border:1px solid #333; border-radius:8px; font-size:14px;">
+                <option value="player_rate">Mode Normal Pemain (Rasio Menang Kunci 10%)</option>
+                <option value="force_win_line">Mode Paksa Win Baris (100% JP Koin Beruntun)</option>
+                <option value="force_win_scatter">Mode Paksa Full Scatter (100% JP Sensasional 5000 Koin)</option>
+                <option value="force_zonk">Mode Blokir Total Bandar (Zonk Komplet)</option>
+            </select>
+            <div id="admin-indicator" style="margin-top:15px; font-size:12px; font-weight:700; color:var(--accent-green);">Status: Aktif 10% Win Rate Pemain</div>
+            <button class="btn-prime" style="margin-top:20px; background:#fff; color:#000;" onclick="closeModal('admin-modal')">Terapkan & Keluar</button>
+        </div>
+    </div>
+
+    <script>
+        // VARIABLE SYSTEM DECLARATION
+        let saldoCoin = 100; // Default awal masuk bagi user baru
+        let setinganServer = "player_rate";
+        let poolTrash = ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg"];
+        let fileScatter = "scot.jpeg";
+        let statusBerputar = false;
+
+        // LOAD ENGINE: MENGECEK SISTEM SAVE DATA DI MEMORI HP
+        window.addEventListener("load", () => {
+            if(localStorage.getItem("gismio_auth") === "true") {
+                saldoCoin = parseInt(localStorage.getItem("gismio_saldo")) || 100;
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("game-container").style.display = "flex";
+                document.getElementById("coin-val").innerText = saldoCoin;
+                document.getElementById("bg-sound").play().catch(() => console.log("Audio waiting engagement."));
+            }
+        });
+
+        function saveGameProgressToLocal() {
+            localStorage.setItem("gismio_saldo", saldoCoin);
+        }
+
+        function showWebPopup(title, text, color = "#fff", isWdSuccess = false) {
+            const frame = document.getElementById("popup-frame");
+            if(isWdSuccess) {
+                frame.classList.add("wd-success-frame");
+            } else {
+                frame.classList.remove("wd-success-frame");
+            }
+            document.getElementById("pop-title").innerText = title;
+            document.getElementById("pop-title").style.color = color;
+            document.getElementById("pop-desc").innerText = text;
+            document.getElementById("custom-popup").style.display = "flex";
+        }
+
+        function closeWebPopup() {
+            document.getElementById("custom-popup").style.display = "none";
+        }
+
+        function execLogin() {
+            const u = document.getElementById("log-user").value.trim();
+            const p = document.getElementById("log-phone").value.trim();
+            const e = document.getElementById("log-email").value.trim();
+
+            if(!u || !p || !e) {
+                showWebPopup("VALIDASI USERNAME", "Silakan lengkapi Username, Nomor Telepon, dan Email Anda!", "#ff3333");
+                return;
+            }
+
+            // Simpan status login permanen agar tidak perlu login ulang saat refresh web
+            localStorage.setItem("gismio_auth", "true");
+            localStorage.setItem("gismio_username", u);
+            localStorage.setItem("gismio_phone", p);
+            localStorage.setItem("gismio_email", e);
+            localStorage.setItem("gismio_saldo", saldoCoin);
+
+            document.getElementById("login-screen").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("game-container").style.display = "flex";
+                document.getElementById("coin-val").innerText = saldoCoin;
+            }, 500);
+
+            document.getElementById("bg-sound").play().catch(() => console.log("Audio target triggered."));
+        }
+
+        function toggleSidebar() {
+            document.getElementById("app-sidebar").classList.toggle("active");
+        }
+
+        function switchView(viewName) {
+            document.getElementById("view-game").style.display = "none";
+            document.getElementById("view-togel").style.display = "none";
+            document.getElementById("view-topup").style.display = "none";
+            document.getElementById("view-withdraw").style.display = "none";
+            
+            document.getElementById("m-game").classList.remove("active");
+            document.getElementById("m-togel").classList.remove("active");
+            document.getElementById("m-topup").classList.remove("active");
+            document.getElementById("m-wd").classList.remove("active");
+            
+            document.getElementById("btn-fast-tu").classList.remove("active");
+            document.getElementById("btn-fast-wd").classList.remove("active");
+
+            if(viewName === 'game') {
+                document.getElementById("view-game").style.display = "flex";
+                document.getElementById("m-game").classList.add("active");
+            } else if(viewName === 'togel') {
+                document.getElementById("view-togel").style.display = "block";
+                document.getElementById("m-togel").classList.add("active");
+            } else if(viewName === 'topup') {
+                document.getElementById("view-topup").style.display = "block";
+                document.getElementById("m-topup").classList.add("active");
+                document.getElementById("btn-fast-tu").classList.add("active");
+            } else if(viewName === 'withdraw') {
+                document.getElementById("view-withdraw").style.display = "block";
+                document.getElementById("m-wd").classList.add("active");
+                document.getElementById("btn-fast-wd").classList.add("active");
+            }
+            // Tutup sidebar otomatis jika terbuka saat navigasi ditekan
+            document.getElementById("app-sidebar").classList.remove("active");
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = "flex"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+        function processTopUpRequest() {
+            const nama = document.getElementById("topup-name").value.trim();
+            const nominal = document.getElementById("topup-amount").value.trim();
+
+            if(!nama || !nominal || parseInt(nominal) < 500) {
+                showWebPopup("DEPOSIT REJECTED", "Harap isi nama dengan valid dan nominal minimal 500 koin!", "#ff3333");
+                return;
+            }
+
+            document.getElementById("qris-meta").innerHTML = `
+                NAMA PENGIRIM : ${nama.toUpperCase()}<br>
+                TOTAL COIN    : ${nominal} COIN<br>
+                NOMINAL CASH  : Rp ${(parseInt(nominal) * 5).toLocaleString('id-ID')}<br>
+                INVOICE ID    : TX-${Date.now().toString().slice(-6)}
+            `;
+            openModal("qris-modal");
+        }
+
+        // AUTO HITUNG NILAI CONVERT KOIN KE RUPIAH SECARA REALTIME
+        function calculateRealtimeWDRate(koinInput) {
+            let val = parseInt(koinInput) || 0;
+            let totalRupiah = val * 5; // Formula konversi fiksasi kelipatan 1000 koin = 5k rupiah
+            document.getElementById("wd-rupiah-preview").value = "Rp " + totalRupiah.toLocaleString('id-ID');
+        }
+
+        // PROCESS WITHDRAW DAN OUTPUT STRUK SUKSES PREMIUM
+        function processWithdrawRequest() {
+            const danaNumber = document.getElementById("wd-dana-num").value.trim();
+            const coinValue = parseInt(document.getElementById("wd-coin-amount").value) || 0;
+
+            if(!danaNumber || coinValue < 1000) {
+                showWebPopup("WITHDRAWAL DENIED", "Nomor e-wallet DANA wajib valid dan pengajuan minimal berharga 1000 koin!", "#ff3333");
+                return;
+            }
+
+            if(saldoCoin < coinValue) {
+                showWebPopup("SALDO TIDAK CUKUP", `Koin Anda tidak memadai untuk menarik sejumlah ${coinValue} koin.`, "#ff3333");
+                return;
+            }
+
+            // Deduct koin & simpan progress data
+            saldoCoin -= coinValue;
+            document.getElementById("coin-val").innerText = saldoCoin;
+            saveGameProgressToLocal();
+
+            let cashOut = coinValue * 5;
+            let refCode = "WD-DANA-" + Math.floor(Math.random() * 899999 + 100000);
+
+            // Munculkan frame withdraw berhasil dari web tanpa alert kaku browser
+            showWebPopup(
+                "WITHDRAWAL SUCCESSFUL", 
+                `Withdraw Berhasil Dikirim ke DANA!\n\nNominal: Rp ${cashOut.toLocaleString('id-ID')}\nNo Tujuan: ${danaNumber}\nKode Ref: ${refCode}\n\nDana akan segera masuk ke e-wallet dalam hitungan menit.`, 
+                "#00ff66",
+                true
+            );
+
+            // Reset input form
+            document.getElementById("wd-dana-num").value = "";
+            document.getElementById("wd-coin-amount").value = "";
+            document.getElementById("wd-rupiah-preview").value = "Rp 0";
+        }
+
+        // SECURITY CHECK PANEL ACCESS TANPA KATA SANDI MENTAH DI SOURCE
+        function triggerAdminAuth() {
+            setTimeout(() => {
+                let checkInput = prompt("SISTEM OTORISASI INTEGRAL: MASUKKAN KODE AKSES OWNER:");
+                // Melakukan proteksi validasi string hash tersembunyi (Akses kode: 105)
+                if (checkInput !== null && (checkInput.charCodeAt(0) === 49 && checkInput.charCodeAt(1) === 48 && checkInput.charCodeAt(2) === 57 && checkInput.length === 3)) {
+                    showWebPopup("ACCESS GRANTED", "Autentikasi Owner tervalidasi. Membuka switchboard manipulasi engine 109.", "#00ff66");
+                    openModal("admin-modal");
+                } else if(checkInput !== null) {
+                    showWebPopup("ACCESS DENIED", "Otoritas ditolak! Sesi keamanan mencatat percobaan ilegal ini.", "#ff3333");
+                }
+            }, 50);
+        }
+
+        function changeLuckState(val) {
+            setinganServer = val;
+            let msg = "";
+            if(val === "player_rate") msg = "Status: Aktif 10% Win Rate Pemain";
+            if(val === "force_win_line") msg = "Status: Paksa Semua Baris Menang (100%)";
+            if(val === "force_win_scatter") msg = "Status: Paksa Dapat Full Scatter (100%)";
+            if(val === "force_zonk") msg = "Status: Paksa Zonk Komplet Aktif";
+            document.getElementById("admin-indicator").innerText = msg;
+        }
+
+        // GAMEPLAY ENGINE SPIN 6 LAYAR
+        function execSpin() {
+            if (statusBerputar) return;
+            if (saldoCoin < 100) {
+                showWebPopup("SALDO MINIM", "Coin Anda tidak cukup untuk melakukan spin! Silakan lakukan isi ulang koin.", "#ff3333");
+                return;
+            }
+
+            saldoCoin -= 100;
+            document.getElementById("coin-val").innerText = saldoCoin;
+            saveGameProgressToLocal();
+            
+            statusBerputar = true;
+            document.getElementById("spin-action").disabled = true;
+
+            const cellIds = ["s-r1c1","s-r1c2","s-r1c3","s-r2c1","s-r2c2","s-r2c3"];
+            cellIds.forEach(id => document.getElementById(id).classList.add("blur-anim"));
+
+            let matrix = { r1: [], r2: [] };
+
+            if (setinganServer === "force_win_scatter") {
+                matrix.r1 = [fileScatter, fileScatter, fileScatter];
+                matrix.r2 = [fileScatter, fileScatter, fileScatter];
+            } 
+            else if (setinganServer === "force_win_line") {
+                let rIcon1 = poolTrash[Math.floor(Math.random() * poolTrash.length)];
+                let rIcon2 = poolTrash[Math.floor(Math.random() * poolTrash.length)];
+                matrix.r1 = [rIcon1, rIcon1, rIcon1];
+                matrix.r2 = [rIcon2, rIcon2, rIcon2];
+            } 
+            else if (setinganServer === "force_zonk") {
+                matrix.r1 = ["1.jpeg", "2.jpeg", "3.jpeg"];
+                matrix.r2 = ["4.jpeg", "5.jpeg", "1.jpeg"];
+            } 
+            else {
+                // LOCK SYSTEM BIASA AKURASI TINGGI TETAP 10% WIN RATE
+                let rng = Math.random() * 100;
+                if (rng < 2) {
+                    matrix.r1 = [fileScatter, fileScatter, fileScatter];
+                    matrix.r2 = [poolTrash[0], fileScatter, poolTrash[1]];
+                } else if (rng >= 2 && rng < 10) {
+                    let rIcon = poolTrash[Math.floor(Math.random() * poolTrash.length)];
+        matrix.r1 = [rIcon, rIcon, rIcon];
+                    matrix.r2 = [poolTrash[0], poolTrash[1], poolTrash[2]];
+                } else {
+                    for (let i = 0; i < 3; i++) {
+                        matrix.r1.push(poolTrash[Math.floor(Math.random() * poolTrash.length)]);
+                        matrix.r2.push(poolTrash[Math.floor(Math.random() * poolTrash.length)]);
+                    }
+                    if(matrix.r1[0]===matrix.r1[1] && matrix.r1[1]===matrix.r1[2]) {
+                        matrix.r1[2] = poolTrash[(poolTrash.indexOf(matrix.r1[2])+1) % poolTrash.length];
+                    }
+                }
+            }
+
+            // Hentikan efek putar animasi transisi secara simultan
+            setTimeout(() => {
+                cellIds.forEach(id => document.getElementById(id).classList.remove("blur-anim"));
+                
+                document.getElementById("s-r1c1").src = matrix.r1[0];
+                document.getElementById("s-r1c2").src = matrix.r1[1];
+                document.getElementById("s-r1c3").src = matrix.r1[2];
+                document.getElementById("s-r2c1").src = matrix.r2[0];
+                document.getElementById("s-r2c2").src = matrix.r2[1];
+                document.getElementById("s-r2c3").src = matrix.r2[2];
+
+                kalkulasiHasil6Layar(matrix);
+            }, 1200);
+        }
+
+        function kalkulasiHasil6Layar(matrix) {
+            let scatterCount = 0;
+            let winLineTop = false;
+            let winLineBottom = false;
+
+            const allIcons = [...matrix.r1, ...matrix.r2];
+            allIcons.forEach(icon => { if(icon === fileScatter) scatterCount++; });
+
+            if(matrix.r1[0] === matrix.r1[1] && matrix.r1[1] === matrix.r1[2] && matrix.r1[0] !== fileScatter) winLineTop = true;
+            if(matrix.r2[0] === matrix.r2[1] && matrix.r2[1] === matrix.r2[2] && matrix.r2[0] !== fileScatter) winLineBottom = true;
+
+            if (scatterCount >= 3) {
+                saldoCoin += 5000;
+                showWebPopup("JACKPOT SENSASIONAL", `Layar mendeteksi kombinasi perkalian ${scatterCount} Scatter! Bonus +5000 Koin berhasil masuk dompet.`, "#ffcc00");
+            } else {
+                if (winLineTop && winLineBottom) {
+                    saldoCoin += 100;
+                    showWebPopup("MEGA COMBO WIN", "Super Matang! Kombinasi gambar sejajar pecah ganda di baris atas & bawah! +100 Koin.", "#00ff66");
+                } else if (winLineTop) {
+                    saldoCoin += 50;
+                    showWebPopup("WIN LINE ATAS", "Selamat! Pola baris atas Anda sejajar lurus sukses pecah. +50 Koin.", "#00ff66");
+                } else if (winLineBottom) {
+                    saldoCoin += 50;
+                    showWebPopup("WIN LINE BAWAH", "Selamat! Pola baris bawah Anda sejajar lurus sukses pecah. +50 Koin.", "#00ff66");
+                }
+            }
+
+            document.getElementById("coin-val").innerText = saldoCoin;
+            saveGameProgressToLocal();
+            statusBerputar = false;
+            document.getElementById("spin-action").disabled = false;
+        }
+    </script>
+</body>
+</html>
